@@ -183,6 +183,7 @@ document.getElementById('logo-bottom').src = 'data:image/png;base64,' + LOGO_COL
 document.getElementById('logo-bottom').style.filter = 'none';
 
 const CARDS = [
+  // ── AI AGENTS — Tricky Topics ──────────────────────────────────────────
   {domain:"AI Agents",domainColor:"#00BAD7",type:"Distinction",
    q:"What's the difference between what the LLM does vs what the Atlas Reasoning Engine does?",
    a:`<strong>LLM:</strong> Identifies user intent, selects the best matching Topic, and generates the final natural-language response.<br><br><strong>Atlas Reasoning Engine:</strong> Orchestrates the overall process — launches Topics, sequences Actions, manages the conversation loop, decides when the task is complete.<br><br>Think of it: Atlas is the <span class="hl">conductor</span>, the LLM is the <span class="hl">musician</span>.`,
@@ -207,6 +208,66 @@ const CARDS = [
    q:"What is the Einstein Trust Layer and what are its four core protections?",
    a:`Salesforce's <strong>AI safety infrastructure</strong> between your org and the LLM.<br><br>1. <span class="hl">Zero data retention</span> — LLM providers cannot store or train on your data<br>2. <span class="hl">Data masking</span> — PII masked before leaving Salesforce<br>3. <span class="hl">Toxicity detection</span> — filters harmful inputs and outputs<br>4. <span class="hl">Audit trail</span> — all LLM interactions logged for compliance`,
    trap:"Einstein Trust Layer ≠ field-level security. It protects data IN TRANSIT to/from the LLM. FLS/sharing rules protect data ACCESS within Salesforce."},
+
+  // ── AI AGENTS — Knowledge Check (from PPTX) ───────────────────────────
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which tool can be used to define standardized prompts for quick and consistent AI-generated responses?",
+   a:`<strong>Prompt Builder</strong>`,
+   trap:"Prompt Builder is the dedicated tool for creating reusable, standardised prompt templates across the org."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which type of prompt template can be created to allow users to draft personalized emails for customers?",
+   a:`<strong>Sales Email Prompt Template</strong>`,
+   trap:"Sales Email templates are specifically designed for personalized outreach — they ground on CRM data and surface via a record button."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which type of prompt template can be created to define a reusable prompt that automatically populates a dynamic form field?",
+   a:`<strong>Field Generation Prompt Template</strong>`,
+   trap:"Field Generation templates write LLM output directly into a Salesforce record field — the key word is 'automatically populates a field'."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which permission set must be assigned to users who need to draft sales emails using Einstein Generative AI?",
+   a:`<strong>Einstein Sales Emails</strong>`,
+   trap:"This is a specific permission set — not just 'Prompt Template User'. Users need the Einstein Sales Emails permission to access the feature."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"How can contextual information be provided to the LLM in a prompt template?",
+   a:`<strong>By asking it to role play as a character, such as a sales representative</strong><br><br>Giving the LLM a persona in the system prompt is one of the key ways to ground its tone, scope, and behaviour.`,
+   trap:"Role-playing / persona instructions are a prompt engineering technique for providing contextual grounding — not just merge fields or RAG."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which related list merge field is NOT supported for the Account object?",
+   a:`<strong>Activities</strong>`,
+   trap:"Activities is not supported as a related list merge field for Account. Know the supported vs unsupported merge field types."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which type of flow can be used to bring data from unified Data Cloud objects into a prompt template?",
+   a:`<strong>Template-Triggered Prompt Flow</strong>`,
+   trap:"Template-Triggered Prompt Flow is the specific flow type that connects Data Cloud unified objects to prompt templates."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which type of merge field can be used to ground a prompt template with the most recent opportunities related to an account?",
+   a:`<strong>Flow Merge Field</strong>`,
+   trap:"Flow Merge Fields allow you to run a Flow and inject its output (e.g. recent opportunities) as dynamic context in a prompt template."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which workspace can be used to write a prompt in Prompt Builder?",
+   a:`<strong>Prompt Template Workspace</strong>`,
+   trap:"The Prompt Template Workspace is where admins and builders create and test prompt templates inside Prompt Builder."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Where can a custom model configuration be created for a prompt template?",
+   a:`<strong>Model Playground in Einstein Studio</strong>`,
+   trap:"Einstein Studio's Model Playground is where you configure, test, and connect custom or BYOLLM models."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which type of prompt template can utilize data from multiple unrelated objects?",
+   a:`<strong>Flex Prompt Template</strong>`,
+   trap:"Flex Templates are the most flexible — they can pull data from multiple unrelated objects via input variables or flows."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which permission set can be assigned to users who need to access and run prompt templates?",
+   a:`<strong>Prompt Template User</strong>`,
+   trap:"Prompt Template User = execute only. Prompt Template Manager = create/edit/activate. Match permission to the role."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"Which permission set can be assigned to users who need to create and manage prompt templates?",
+   a:`<strong>Prompt Template Manager</strong>`,
+   trap:"Manager permission is for builders. User permission is for end users who only run templates."},
+  {domain:"AI Agents",domainColor:"#00BAD7",type:"Knowledge Check",
+   q:"If a user cannot see the generative AI-enabled icon next to a field that uses a field generation template, what is the most likely cause?",
+   a:`<strong>Prompt Template Manager</strong> permission is missing — or more precisely, the user lacks the required permission to see and trigger field generation templates.<br><br>Check: the user needs the <span class="hl">Prompt Template User</span> permission set assigned.`,
+   trap:"Missing the Prompt Template User permission set is the most common reason the AI icon doesn't appear next to a field generation template."},
+
+  // ── PROMPT ENGINEERING — Tricky Topics ────────────────────────────────
   {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Distinction",
    q:"When should you use a Flex Template vs a Field Generation Template?",
    a:`<strong>Field Generation:</strong> LLM output written <em>directly into a Salesforce record field</em>. Triggered on save or via Flow.<br><br><strong>Flex Template:</strong> Maximum flexibility — invoke from Flow, Apex, or Agent Actions. Output used for any purpose. Not tied to a specific field.`,
@@ -227,6 +288,42 @@ const CARDS = [
    q:"A prompt template is returning hallucinated product details. What grounding technique should be applied first?",
    a:`<strong>Merge Fields</strong> first for structured product data (price, SKU, name) — most direct way to inject accurate CRM data.<br><br>For unstructured content (PDFs, Knowledge Articles), add <strong>RAG via Data Library</strong>.<br><br>Both together = <strong>highest accuracy, lowest hallucination risk</strong>.`,
    trap:"Don't default to RAG for everything. Structured record data should always use merge fields — they're more reliable and deterministic."},
+
+  // ── PROMPT ENGINEERING — Knowledge Check (from PPTX) ──────────────────
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which tool can be utilized to build an AI model that predicts the customer lifetime value of an account?",
+   a:`<strong>Model Builder</strong>`,
+   trap:"Model Builder in Einstein Studio is the tool for creating predictive AI models using your Salesforce data."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which capabilities are available for predictive AI models in Model Builder?",
+   a:`A predictive AI model can be <strong>created from scratch</strong>, or an <strong>externally hosted model can be connected</strong>.`,
+   trap:"Model Builder supports both building models natively AND connecting BYOLLM/external models — know both options."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which models are available to use with Prompt Builder without additional configuration?",
+   a:`<strong>Salesforce-enabled foundation models</strong>`,
+   trap:"Out of the box, Prompt Builder uses Salesforce-enabled foundation models. Custom/external models require Model Builder configuration first."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which hyperparameters can be adjusted for a model configuration in the Model Playground?",
+   a:`<strong>Temperature, Frequency Penalty, and Presence Penalty</strong>`,
+   trap:"These three are the key tunable hyperparameters in the Model Playground — Temperature controls randomness, Frequency and Presence Penalty reduce repetition."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which model should be created/connected in Model Builder to identify customers who are likely to cancel their contracts?",
+   a:`<strong>A predictive model that predicts the probability an account will churn</strong>`,
+   trap:"Churn prediction = binary classification predictive model. Match the business goal (churn) to the model type (binary classification)."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which type of predictive AI model should be created to predict the probability to win an opportunity?",
+   a:`<strong>Binary Classification</strong>`,
+   trap:"Win/loss is a binary outcome (yes/no) — always use Binary Classification for probability-of-win scenarios."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which functionality in Einstein Studio allows adding a foundation model hosted on an external platform?",
+   a:`<strong>Bring Your Own Large Language Model (BYOLLM)</strong>`,
+   trap:"BYOLLM is the specific capability that lets you connect externally hosted foundation models to Einstein Studio."},
+  {domain:"Prompt Engineering",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which hyperparameter encourages the use of different tokens in a response?",
+   a:`<strong>Presence Penalty</strong>`,
+   trap:"Presence Penalty discourages reuse of tokens that have already appeared — encouraging vocabulary diversity. Frequency Penalty reduces repeated use of the same token."},
+
+  // ── DATA CLOUD — Tricky Topics ─────────────────────────────────────────
   {domain:"Data Cloud",domainColor:"#027C93",type:"Distinction",
    q:"What is the difference between an Individual Retriever and an Ensemble Retriever?",
    a:`<strong>Individual Retriever:</strong> Searches a <em>single</em> Agentforce Data Library source. Best for targeted, precise retrieval.<br><br><strong>Ensemble Retriever:</strong> Searches <em>multiple</em> sources simultaneously, merges and re-ranks results. Best when knowledge is spread across sources.`,
@@ -243,6 +340,74 @@ const CARDS = [
    q:"Does Agentforce require Data Cloud (Data 360) to function?",
    a:`<strong>No — Agentforce does NOT require Data Cloud for basic functionality.</strong><br><br>Core features (Topics, Actions, Prompt Builder, Service/Employee Agents) work without it.<br><br><strong>Data Cloud IS required for:</strong><br>• Agentforce Data Library (RAG on unstructured data)<br>• Vector/hybrid search<br>• Unified customer profile grounding across external sources`,
    trap:"Classic exam trap. Data Cloud is only required for the RAG/Data Library features. Basic agents work without it."},
+
+  // ── DATA CLOUD — Knowledge Check (from PPTX) ──────────────────────────
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"What can be assigned to an Agentforce agent to improve accuracy, add personalization, and build trust in generative AI responses?",
+   a:`<strong>Agentforce Data Library</strong>`,
+   trap:"The Agentforce Data Library is what enables RAG grounding — assigning it to an agent allows it to retrieve relevant knowledge to improve accuracy."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which standard action is used by an agent to answer queries based on data in the corresponding Agentforce Data Library?",
+   a:`<strong>Answer Questions with Knowledge</strong>`,
+   trap:"'Answer Questions with Knowledge' is the specific standard action that triggers RAG retrieval from the Agentforce Data Library."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which configuration needs to be created to chunk and vectorize unstructured data in Data Cloud?",
+   a:`<strong>Search Index Configuration</strong>`,
+   trap:"Search Index Configuration is what triggers the chunking and vectorization process for unstructured data in Data Cloud."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which types of Einstein Search retrievers can be added to a custom prompt template?",
+   a:`<strong>Default and Individual Retrievers</strong>`,
+   trap:"Both Default and Individual retrievers can be added to custom prompt templates — know both types."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which chunking strategy can be utilized to ensure that the semantic meaning inherent in HTML tags is used to chunk a document into passages?",
+   a:`<strong>Semantic-Based Passage Extraction</strong>`,
+   trap:"Semantic-Based Passage Extraction uses the document's semantic structure (including HTML tags) to create meaningful chunks — not arbitrary character counts."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which formats are supported for storing unstructured data in Data 360?",
+   a:`<strong>HTML, TXT, and PDF</strong>`,
+   trap:"Data 360 supports HTML, TXT, and PDF for unstructured data storage. Know these three formats."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which type of retriever supports defining filters to narrow the search focus to more relevant data?",
+   a:`<strong>Individual Retriever</strong>`,
+   trap:"Individual Retrievers support filter configuration to narrow search scope. The Default retriever is broader and less configurable."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which field in Prompt Builder shows active retrievers that can be added to a prompt template?",
+   a:`<strong>Resource</strong>`,
+   trap:"The Resource field in Prompt Builder is where you select and attach active retrievers to a prompt template."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"What can be embedded in a prompt template to search for, and return, relevant information from a data library?",
+   a:`<strong>Retriever</strong>`,
+   trap:"A Retriever is embedded in the prompt template to perform the search and inject relevant data library results into the prompt."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"What can be used to assign a data library to an Agentforce agent?",
+   a:`<strong>Agentforce Builder</strong>`,
+   trap:"Data libraries are assigned to agents via Agentforce Builder — not directly in Data Cloud or Prompt Builder."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which two search types are available for creating a search index configuration in Data Cloud?",
+   a:`<strong>Vector Search and Hybrid Search</strong>`,
+   trap:"Data Cloud search index supports Vector Search (semantic) and Hybrid Search (keyword + semantic). Keyword-only is not a standalone index type here."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which settings are available for configuring a retriever in Prompt Builder?",
+   a:`<strong>Search Text, Output Fields, and Number of Results</strong>`,
+   trap:"These three settings control what the retriever searches for, what fields it returns, and how many results to inject into the prompt."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which type of data has no specific, consistent format and cannot be easily stored in a relational database?",
+   a:`<strong>Unstructured Data</strong>`,
+   trap:"Unstructured data (PDFs, HTML, TXT) has no fixed schema — it requires chunking and vectorization before it can be used for retrieval."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which objects are used to reference unstructured data in Data 360?",
+   a:`<strong>Unstructured Data Lake Object (UDLO) and Unstructured Data Model Object (UDMO)</strong>`,
+   trap:"UDLO stores the raw unstructured data; UDMO maps it to the Data Cloud data model. Both are needed for full unstructured data integration."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"Which type of retriever represents a collection of individual retrievers?",
+   a:`<strong>Ensemble Retriever</strong>`,
+   trap:"An Ensemble Retriever aggregates multiple Individual Retrievers and merges their results — it's a collection, not a single source search."},
+  {domain:"Data Cloud",domainColor:"#027C93",type:"Knowledge Check",
+   q:"What can be enabled at the individual retriever level to allow users to compare the LLM response with the source data?",
+   a:`<strong>Citations</strong>`,
+   trap:"Enabling Citations lets users see which source chunks the LLM drew from — improving transparency and trust in the response."},
+
+  // ── TESTING & DEPLOYMENT — Tricky Topics ──────────────────────────────
   {domain:"Testing & Deployment",domainColor:"#133C75",type:"Scenario",
    q:"An admin wants to deploy an Agentforce agent from sandbox to production. What must happen BEFORE deploying the agent metadata?",
    a:`All <strong>dependencies must be deployed first</strong>:<br>• Flows referenced by Actions<br>• Apex classes referenced by Actions<br>• Prompt Templates used in Actions<br>• Permission Sets for the Agent User<br>• Data Library sources<br><br>Agent metadata (<span class="hl">GenAiPlannerBundle</span>, <span class="hl">GenAiFunction</span>, <span class="hl">BotVersion</span>) is deployed last.`,
@@ -255,26 +420,58 @@ const CARDS = [
    q:"A team wants to automate agent deployments via CI/CD pipeline. What is the correct approach?",
    a:`Use <strong>Salesforce CLI (SFDX) + Metadata API</strong>:<br>• Source-format agent metadata in Git<br>• Use <span class="hl">sf project deploy start</span> in pipeline<br>• Key metadata types: <strong>GenAiPlannerBundle, GenAiFunction, BotVersion, GenAiPromptTemplate</strong><br><br>Change Sets are <strong>not suitable for CI/CD</strong> — manual and UI-driven.`,
    trap:"Change Sets = manual admin deployment. Metadata API/SFDX = automated pipeline. Know which fits which context."},
-  {domain:"Testing & Deployment",domainColor:"#133C75",type:"Distinction",
-   q:"Testing Center vs Agentforce DX vs Testing API — when should you use each?",
-   a:`<strong>Testing Center:</strong> Low-code UI option for admins. Uses CSV-style test data and is best for fast manual validation.<br><br><strong>Agentforce DX:</strong> CLI and VS Code workflow. Uses <span class="hl">YAML</span> test specs and supports custom evaluations — best for pro-code teams and CI/CD.<br><br><strong>Testing API:</strong> Programmatic testing with Metadata API and Connect API. Uses <span class="hl">XML</span> definitions and supports custom evaluations — best for automation at scale.`,
-   trap:"Don't say Testing Center is the CI/CD tool. For automated pipelines, Agentforce DX or Testing API is the stronger answer."},
-  {domain:"Testing & Deployment",domainColor:"#133C75",type:"Scenario",
-   q:"A team needs to regression-test hundreds of agent utterances before every release. Which testing approach is the best fit?",
-   a:`Use <strong>Agentforce DX or the Testing API</strong> rather than clicking through conversations manually.<br><br>Typical DX flow:<br>1. Generate a test spec<br>2. Customize the YAML with utterances, expected behavior, context variables, and metrics<br>3. Create the test in the development org<br>4. Run tests from the CLI or VS Code test view<br><br>This makes regression testing repeatable and source-controlled.`,
-   trap:"Testing Center is helpful, but the exam signal 'hundreds of utterances before every release' points to programmatic or CLI-driven testing."},
-  {domain:"Testing & Deployment",domainColor:"#133C75",type:"Configuration",
-   q:"Where can Agentforce automated tests run, and what operational warning should admins know?",
-   a:`Agentforce testing is available in <strong>sandboxes</strong> for automated testing workflows.<br><br>Admins should know that test runs can <strong>consume requests and credits</strong>, and some tests can <strong>modify data</strong> depending on the actions invoked.<br><br>Best practice: use isolated test data, predictable inputs, and sandbox-only validation before promoting changes.`,
-   trap:"Do not run risky action tests directly in production. Agent actions can create or update records if the test path invokes those actions."},
-  {domain:"Testing & Deployment",domainColor:"#133C75",type:"Scenario",
-   q:"You move an agent from sandbox to production with Salesforce CLI. What readiness checks matter before deploying metadata?",
-   a:`Before deployment, make sure:<br>• <strong>Einstein and Agentforce are enabled</strong> in both source and target orgs<br>• You have permissions to <strong>publish and preview</strong> agents in both orgs<br>• Dependencies exist or deploy first: flows, Apex, prompt templates, permission sets, channels, and data sources<br>• You retrieve the agent metadata from the source and deploy it to the target with the CLI / Metadata API workflow`,
-   trap:"Agent metadata alone is not enough. Missing org enablement, permissions, or dependencies can break the deployment even if the metadata deploy starts."},
-  {domain:"Testing & Deployment",domainColor:"#133C75",type:"Concept",
-   q:"Why should an agent be tested again after it is published?",
-   a:`Publishing changes the agent from draft/build context to the runtime experience users actually interact with.<br><br>Post-publish testing confirms:<br>• Topic or subagent routing still behaves as expected<br>• Actions run with deployed permissions and dependencies<br>• Channel-specific behavior works<br>• Regression tests still pass after metadata promotion<br><br>Think: <span class="hl">sandbox test before deploy</span>, then <span class="hl">smoke/regression test after publish</span>.`,
-   trap:"Passing a preview test does not mean the released agent is fully validated. Always test the published runtime path."},
+
+  // ── DEVELOPMENT LIFECYCLE — Knowledge Check (from PPTX) ───────────────
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"What can be utilized to test a large number of utterances for an agent in a single test?",
+   a:`<strong>Testing Center</strong>`,
+   trap:"Testing Center supports bulk utterance testing via CSV upload — it's the right tool for large-scale automated test runs."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"What do the test results show after running a test for an agent in the Testing Center?",
+   a:`<strong>Passed and failed test cases</strong>`,
+   trap:"Testing Center results show which utterances passed and which failed — it does not auto-fix or explain root cause. That requires Session Event Logs."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which type of change set should be created in a sandbox to deploy an agent?",
+   a:`<strong>Outbound Change Set</strong>`,
+   trap:"You create an Outbound Change Set in the SOURCE org (sandbox) and upload it to the TARGET org (production). Never create it in production."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which component must be added to an Experience Cloud site to deploy a service agent?",
+   a:`<strong>Embedded Messaging</strong>`,
+   trap:"Embedded Messaging is the specific Experience Cloud component that surfaces an Agentforce Service Agent in a site or portal."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which folder allows access to reports that can be used to gain insights into how the Agentforce (Default) agent is performing by analyzing adoption, feedback, and usage data?",
+   a:`<strong>Agentforce (Default)</strong>`,
+   trap:"The Agentforce (Default) reports folder contains pre-built adoption and performance reports — know where to find analytics out of the box."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which type of objects are used by Agentforce Analytics to create reports and dashboards?",
+   a:`<strong>Data Cloud</strong>`,
+   trap:"Agentforce Analytics reports are built on Data Cloud objects — not standard Salesforce report types. Data Cloud must be enabled."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"How many tests and test cases per test can be run in a 10-hour timeframe in the Agentforce Testing Center?",
+   a:`<strong>10 tests and 1000 test cases per test</strong>`,
+   trap:"Know the limits: 10 tests per 10-hour window, 1000 test cases per test. These govern how you structure large regression suites."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which type of file is used to create and run tests in the Testing Center?",
+   a:`<strong>CSV file with test cases</strong>`,
+   trap:"Testing Center uses a CSV file containing utterances and expected outcomes — not YAML (that's Agentforce DX) or XML."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which type of metadata component must be included in a deployment to deploy the topics associated with an agent?",
+   a:`<strong>GenAi Plugin</strong>`,
+   trap:"GenAi Plugin is the metadata type for agent topics. Don't confuse with GenAiPlannerBundle (the agent itself) or GenAiFunction (actions)."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Where can an agent be activated after deploying all the associated metadata components?",
+   a:`<strong>Agentforce Builder</strong>`,
+   trap:"After deploying metadata, the agent must be activated manually in Agentforce Builder — deployment alone does not activate it."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"Which dashboard can be accessed to see how users are using Agentforce (Default), what they're requesting, and whether it was able to handle these requests?",
+   a:`<strong>Utterance Analysis</strong>`,
+   trap:"Utterance Analysis dashboard shows what users actually said and how the agent responded — it's the adoption and intent analysis view."},
+  {domain:"Development Lifecycle",domainColor:"#133C75",type:"Knowledge Check",
+   q:"What can be accessed to monitor user interactions with an agent?",
+   a:`<strong>'Event Logs' in Agentforce Builder</strong>`,
+   trap:"Event Logs in Agentforce Builder is the per-session debugging tool. Don't confuse with Event Log Files (ELF), which are platform-level API exports."},
+
+  // ── INTEROPERABILITY — Tricky Topics ──────────────────────────────────
   {domain:"Interoperability",domainColor:"#05A8C7",type:"Distinction",
    q:"MCP vs Agent-to-Agent (A2A) vs Agent API — what does each solve?",
    a:`<strong>MCP:</strong> Connects agent to <em>external tools/data sources</em> outside Salesforce via a standardised interface.<br><br><strong>A2A:</strong> One Agentforce agent <em>invokes another Agentforce agent</em>. Implemented via Platform Events.<br><br><strong>Agent API:</strong> External applications <em>invoke an Agentforce agent</em> programmatically via REST.`,
@@ -293,12 +490,28 @@ const CARDS = [
    trap:"If the scenario says 'external data/tool/API', think MCP. If it says 'another specialised agent', think A2A."},
   {domain:"Interoperability",domainColor:"#05A8C7",type:"Configuration",
    q:"In A2A, what is an Agent Card and why does it matter?",
-   a:`An <strong>Agent Card</strong> is machine-readable metadata that tells other agents how to work with a remote agent.<br><br>It can advertise:<br>• Capabilities or skills<br>• Endpoint URL<br>• Authentication requirements<br>• Expected inputs and outputs<br>• Optional metadata such as version or limits<br><br>Client agents use it for <span class="hl">discovery</span> before delegating work.`,
+   a:`An <strong>Agent Card</strong> is machine-readable metadata that tells other agents how to work with a remote agent.<br><br>It can advertise:<br>• Capabilities or skills<br>• Endpoint URL<br>• Authentication requirements<br>• Expected inputs and outputs<br><br>Client agents use it for <span class="hl">discovery</span> before delegating work.`,
    trap:"The Agent Card is not the task output. It is the discovery and capability description that helps another agent decide whether and how to call the remote agent."},
-  {domain:"Interoperability",domainColor:"#05A8C7",type:"Scenario",
-   q:"A support triage agent needs a pricing agent and a compliance agent to contribute to the same case workflow. Which protocol concept is most relevant?",
-   a:`Use <strong>A2A task-based communication</strong>.<br><br>A client agent can initiate a task, authenticate with remote specialised agents, exchange structured messages, receive updates, and collect artifacts such as reports or decisions.<br><br>This preserves context across a multi-agent workflow instead of forcing brittle point-to-point integrations.`,
-   trap:"Do not collapse everything into one giant agent. A2A is designed for specialised agents collaborating while keeping their internal reasoning opaque."},
+
+  // ── MULTI-AGENT INTEROPERABILITY — Knowledge Check (from PPTX) ────────
+  {domain:"Interoperability",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which tool can be used to define standardized prompts for quick and consistent AI-generated responses?",
+   a:`<strong>Prompt Builder</strong>`,
+   trap:"Prompt Builder is the answer across multiple knowledge check domains — it's the core tool for prompt template management in Salesforce."},
+  {domain:"Interoperability",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which type of prompt template can be created to allow users to draft personalized emails for customers? (Multi-Agent context)",
+   a:`<strong>Sales Email Prompt Template</strong>`,
+   trap:"Even in a multi-agent context, the Sales Email template is the right type for personalized customer email drafts."},
+  {domain:"Interoperability",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which type of flow can be used to bring data from unified Data Cloud objects into a prompt template? (Multi-Agent context)",
+   a:`<strong>Template-Triggered Prompt Flow</strong>`,
+   trap:"Template-Triggered Prompt Flow is the specific flow type for injecting Data Cloud unified object data into prompt templates."},
+  {domain:"Interoperability",domainColor:"#05A8C7",type:"Knowledge Check",
+   q:"Which type of merge field can be used to ground a prompt template with the most recent opportunities related to an account? (Multi-Agent context)",
+   a:`<strong>Flow Merge Field</strong>`,
+   trap:"Flow Merge Fields let you run a Flow and use its output as dynamic context — the right approach for recent opportunity grounding."},
+
+  // ── OBSERVABILITY — Tricky Topics ──────────────────────────────────────
   {domain:"Observability",domainColor:"#027C93",type:"Concept",
    q:"What are Session Event Logs in Agentforce and where do you access them?",
    a:`<strong>Session Event Logs</strong> — step-by-step records of everything inside a single agent conversation.<br><br>• Which <span class="hl">Topic</span> was classified for each user message<br>• Which <span class="hl">Actions</span> were invoked and in what order<br>• Input/output values per Action<br>• Any errors or exceptions<br><br><strong>Access:</strong> Agent Builder → <strong>Sessions tab</strong>`,
@@ -307,10 +520,6 @@ const CARDS = [
    q:"An agent is giving wrong answers in production. A developer wants to see exactly which Topic was triggered and which Actions ran for a specific conversation. What tool?",
    a:`<strong>Session Event Logs in Agent Builder.</strong><br><br>1. Open <strong>Agent Builder</strong> for the deployed agent<br>2. Navigate to the <strong>Sessions tab</strong><br>3. Find the session by date/time or ID<br>4. Inspect: Topic classification result, Action sequence, input/output values, where reasoning diverged`,
    trap:"Don't say 'Debug Logs' (Apex) — those capture code execution, not agent reasoning. Session Event Logs are the agent-specific debugging tool."},
-  {domain:"Observability",domainColor:"#027C93",type:"Concept",
-   q:"What metrics does the Agentforce Analytics dashboard track?",
-   a:`Aggregate metrics across all sessions:<br><br>• <span class="hl">Session Volume</span> — total conversations over time<br>• <span class="hl">Deflection Rate</span> — % resolved by agent without human escalation<br>• <span class="hl">Escalation Rate</span> — % handed off to a human agent<br>• <span class="hl">Action Success Rate</span> — how often Actions complete without errors<br>• <span class="hl">Topic Distribution</span> — which Topics are triggered most`,
-   trap:"Analytics = AGGREGATE trends. For a specific conversation, use Session Event Logs. Know which tool answers which question."},
   {domain:"Observability",domainColor:"#027C93",type:"Distinction",
    q:"What is the difference between Session Event Logs and the Agentforce Analytics Dashboard?",
    a:`<strong>Session Event Logs:</strong><br>• Single conversation scope<br>• Debugging — why a session failed<br>• Step-by-step reasoning, action inputs/outputs<br>• Access: Agent Builder → Sessions tab<br><br><strong>Analytics Dashboard:</strong><br>• All sessions over time<br>• Monitor adoption, measure deflection, identify gaps<br>• Aggregate KPIs and trend charts`,
@@ -319,15 +528,6 @@ const CARDS = [
    q:"How does observability data drive continuous improvement of an Agentforce agent post go-live?",
    a:`The improvement loop:<br><br>1. <span class="hl">Monitor</span> — Analytics: drop in deflection? spike in escalations?<br>2. <span class="hl">Diagnose</span> — Session Logs: which Topics/Actions are misfiring?<br>3. <span class="hl">Hypothesise</span> — Topic classification or Action output issue?<br>4. <span class="hl">Fix</span> — update instructions, refine Actions, improve grounding<br>5. <span class="hl">Test</span> — validate in Testing Center<br>6. <span class="hl">Deploy</span> — push fix, monitor again`,
    trap:"Observability is an ongoing operational discipline, not just a go-live concern. Know the full improvement loop."},
-  {domain:"Observability",domainColor:"#027C93",type:"Scenario",
-   q:"A manager notices the deflection rate dropped significantly after a recent deployment. What is the recommended first investigation step?",
-   a:`<strong>1. Analytics Dashboard first</strong> — confirm the trend and identify which Topics or time period are affected.<br><br><strong>2. Then Session Event Logs</strong> for escalated sessions in that period:<br>• Topics being misclassified?<br>• Actions returning errors or empty results?<br>• Agent hitting fallback/escalation unexpectedly?`,
-   trap:"Don't jump straight to Session Logs without Analytics first. Analytics gives 'where and when'; Logs give 'why'."},
-
-  {domain:"Observability",domainColor:"#027C93",type:"Scenario",
-   q:"Users report that the Agentforce agent answers correctly, but the experience feels slow. What should you inspect first to troubleshoot latency?",
-   a:`Start with <strong>Session Trace / Session Event Logs</strong> for slow conversations, then break latency down by step:<br><br>• <span class="hl">Topic classification</span> — is routing taking extra turns?<br>• <span class="hl">Retriever/RAG</span> — are broad searches or large chunks slowing grounding?<br>• <span class="hl">Actions</span> — are Flow, Apex, or external API calls the bottleneck?<br>• <span class="hl">LLM generation</span> — is the prompt too large or producing overly long responses?<br><br>Look at repeated slow patterns by Topic or Action, not just one isolated session.`,
-   trap:"Don't assume latency is always the LLM. In real deployments, slow Flow/Apex/API actions or over-broad retrieval are often the cause. Diagnose the step before changing the model or prompt."},
   {domain:"Observability",domainColor:"#027C93",type:"Configuration",
    q:"What are Event Log Files and how do they differ from Session Event Logs?",
    a:`<strong>Event Log Files (ELF):</strong> Platform-level audit logs exported via the <strong>EventLogFile</strong> object in the API. Org-wide, useful for compliance and external BI tools.<br><br><strong>vs Session Event Logs:</strong><br>• Session Logs: UI-accessible, per-session, agent reasoning<br>• ELF: API-accessible, org-wide, compliance and export<br><br>ELF is part of the <strong>Einstein Trust Layer</strong> audit trail.`,
@@ -347,7 +547,7 @@ const WRONG_MESSAGES = [
   { emoji:"💪", title:"Not this time!", msg:"Next time you'll do better. This is exactly why we practise!" },
 ];
 
-const ALL_DOMAINS = ['All','AI Agents','Prompt Engineering','Data Cloud','Testing & Deployment','Interoperability','Observability'];
+const ALL_DOMAINS = ['All','AI Agents','Prompt Engineering','Data Cloud','Testing & Deployment','Development Lifecycle','Interoperability','Observability'];
 let filtered=[...CARDS], current=0, flipped=false;
 let scores={correct:0,wrong:0}, answered=new Set(), activeFilter='All';
 
@@ -356,9 +556,8 @@ CARDS.forEach(c=>{ domainCounts[c.domain]=(domainCounts[c.domain]||0)+1; });
 
 function cardCounter() {
   if(activeFilter==='All') return '';
-  const pos = current + 1;
-  const total = domainCounts[activeFilter] || filtered.length;
-  return pos <= total ? `${pos}/${total}` : '';
+  const pos=current+1, total=filtered.length;
+  return pos<=total ? `${pos}/${total}` : '';
 }
 
 function setFilter(f) {
@@ -392,10 +591,9 @@ function renderCard() {
             <div class="card-question">${card.q}</div>
             <div class="card-front-footer">
               <div class="flip-hint">tap to reveal answer</div>
-              
+              ${counter?`<div class="card-counter">${counter}</div>`:''}
             </div>
           </div>
-          ${counter?`<div class="topic-card-counter">${counter}</div>`:''}
         </div>
         <div class="card-face card-back">
           <div class="card-back-top">
@@ -408,10 +606,9 @@ function renderCard() {
                 <button class="rating-btn missed" onclick="rate(false,event)">✗ Missed it</button>
                 <button class="rating-btn got-it"  onclick="rate(true,event)">✓ Got it</button>
               </div>`:`<div class="rated-label">Rated — use Next to continue</div>`}
-              
+              ${counter?`<div class="card-counter">${counter}</div>`:''}
             </div>
           </div>
-          ${counter?`<div class="topic-card-counter">${counter}</div>`:''}
         </div>
       </div>
     </div>`;
@@ -446,7 +643,7 @@ function showFeedback(correct){
       <button class="feedback-btn" onclick="dismiss()">Continue →</button>
     </div>`;
   ov.classList.add('show');
-  if(correct) confetti();
+  if(correct) launchConfetti();
 }
 
 function dismiss(){
@@ -456,7 +653,7 @@ function dismiss(){
   setTimeout(()=>{ ov.classList.remove('show'); ov.innerHTML=''; ov.style.opacity=''; ov.style.transition=''; renderCard(); },300);
 }
 
-function confetti(){
+function launchConfetti(){
   const cv=document.getElementById('confetti-canvas');
   const ctx=cv.getContext('2d');
   cv.width=window.innerWidth; cv.height=window.innerHeight;
