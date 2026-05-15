@@ -11,3 +11,7 @@ Use Settings > Pages:
 
 The site will be available at:
 https://YOUR-GITHUB-USERNAME.github.io/REPOSITORY-NAME/
+## Content
+82 flash cards across 7 domains: AI Agents, Prompt Engineering, 
+Data Cloud, Development Lifecycle, Interoperability, 
+Testing & Deployment, Observability.
